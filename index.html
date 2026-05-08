@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B8306 Capital Markets — Complete Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a38;
+    --accent: #f0b429;
+    --accent2: #7c6af7;
+    --green: #22c55e;
+    --red: #ef4444;
+    --blue: #38bdf8;
+    --text: #e8e8f0;
+    --muted: #8888a8;
+    --heading-font: 'Playfair Display', serif;
+    --body-font: 'Source Sans 3', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a1a28 0%, #0f0f1a 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 48px 40px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(124,106,247,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .header h1 {
+    font-family: var(--heading-font);
+    font-size: 2.8rem;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .header .badge {
+    display: inline-block;
+    margin-top: 16px;
+    background: rgba(240,180,41,0.12);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* NAV */
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 14px 18px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN LAYOUT */
+  .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* TOPIC SECTIONS */
+  .topic {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .topic-header {
+    background: var(--surface2);
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .topic-num {
+    background: var(--accent);
+    color: #000;
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 0.75rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .topic-title {
+    font-family: var(--heading-font);
+    font-size: 1.25rem;
+    color: var(--text);
+  }
+  .topic-body { padding: 28px; }
+
+  /* CONCEPT BOX */
+  .concept {
+    background: rgba(124,106,247,0.08);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+  }
+  .concept strong { color: var(--accent2); }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: #0a0a10;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-family: var(--mono);
+    font-size: 0.92rem;
+  }
+  .formula-box .formula-label {
+    font-family: var(--body-font);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .formula {
+    color: var(--blue);
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
+
+  /* STEPS */
+  .steps { margin: 16px 0; }
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--accent2);
+    color: white;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body { font-size: 0.95rem; }
+
+  /* WORKED EXAMPLE */
+  .example {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+  }
+  .example-header {
+    background: rgba(34,197,94,0.1);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .example-q {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.9rem;
+    background: rgba(0,0,0,0.2);
+  }
+  .example-body { padding: 18px; }
+  .example-step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+  .example-step .n {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-weight: 600;
+    flex-shrink: 0;
+    min-width: 20px;
+  }
+  .answer {
+    background: rgba(240,180,41,0.1);
+    border: 1px solid rgba(240,180,41,0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+
+  /* WARNING / TRAP */
+  .trap {
+    background: rgba(239,68,68,0.08);
+    border-left: 3px solid var(--red);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  .trap strong { color: var(--red); }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  td {
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* MEMORY AIDS */
+  .memory {
+    background: rgba(56,189,248,0.07);
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  .memory-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+
+  /* SECTION LABELS */
+  .label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .label-formula { background: rgba(56,189,248,0.15); color: var(--blue); }
+  .label-example { background: rgba(34,197,94,0.15); color: var(--green); }
+  .label-trap { background: rgba(239,68,68,0.15); color: var(--red); }
+  .label-memory { background: rgba(124,106,247,0.15); color: var(--accent2); }
+
+  h3 {
+    font-family: var(--heading-font);
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin: 22px 0 10px;
+  }
+  h4 { font-size: 0.9rem; font-weight: 700; color: var(--text); margin: 14px 0 6px; }
+  p { margin-bottom: 12px; font-size: 0.95rem; }
+  ul, ol { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; font-size: 0.93rem; }
+
+  .highlight { color: var(--accent); font-weight: 600; }
+  .green { color: var(--green); font-weight: 600; }
+  .red { color: var(--red); font-weight: 600; }
+  .blue { color: var(--blue); font-weight: 600; }
+
+  /* SECTION DIVIDER */
+  .section-title {
+    font-family: var(--heading-font);
+    font-size: 1.6rem;
+    color: var(--accent2);
+    margin: 48px 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* QUICK REF */
+  .quick-ref {
+    background: linear-gradient(135deg, #1a1820 0%, #0f0f18 100%);
+    border: 1px solid var(--accent2);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 32px;
+  }
+  .quick-ref h2 {
+    font-family: var(--heading-font);
+    color: var(--accent2);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+  }
+  .formula-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .formula-card {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .formula-card .fc-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .formula-card .fc-formula {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--blue);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.9rem; }
+    .container { padding: 24px 16px; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .nav { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Capital Markets & Investments</h1>
+  <div class="subtitle">B8306 · Spring 2026 · Prof. Brian Lancaster</div>
+  <div class="badge">📖 Complete Open-Notes Study Guide — Start From Zero</div>
+</div>
+
+<nav class="nav">
+  <a href="#formulas">All Formulas</a>
+  <a href="#q1">Q1 Active/Passive</a>
+  <a href="#q2">Q2 Gordon/CAPM</a>
+  <a href="#q3">Q3 Factors</a>
+  <a href="#q4">Q4 Stock Pitch</a>
+  <a href="#q5">Q5 CAPM vs FF3</a>
+  <a href="#q6">Q6 Sharpe Rule</a>
+  <a href="#q7">Q7 CAPM Assumptions</a>
+  <a href="#q8">Q8 Alpha Calc</a>
+  <a href="#q9">Q9 Zero-Beta</a>
+  <a href="#q10">Q10 Regression</a>
+  <a href="#q11">Q11 Wash Sale</a>
+  <a href="#q12">Q12 QE</a>
+  <a href="#q13">Q13 Duration</a>
+  <a href="#q14">Q14 Limits</a>
+  <a href="#q15">Q15 Margin</a>
+  <a href="#q16">Q16 ETFs</a>
+  <a href="#oa">Open Answer</a>
+</nav>
+
+<div class="container">
+
+  <!-- QUICK REFERENCE -->
+  <div id="formulas" class="quick-ref">
+    <h2>⚡ All Formulas — Quick Reference Card</h2>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div class="fc-label">CAPM Cost of Equity</div>
+        <div class="fc-formula">r = rf + β × (rm − rf)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Gordon Growth Model</div>
+        <div class="fc-formula">P = D₁ / (r − g)<br>D₁ = D₀ × (1 + g)</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">CAPM Alpha</div>
+        <div class="fc-formula">α = E[r] − [rf + β × MRP]<br>MRP = rm − rf</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">FF3 Predicted Return</div>
+        <div class="fc-formula">= βmkt×E[Mkt] + βsize×E[SMB]<br>  + βvalue×E[HML]</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Sharpe Rule (add asset?)</div>
+        <div class="fc-formula">Add if: SR_new > SR_existing × ρ<br>ρ = correlation</div>
+      </div>
+      <div class="formula-card">
+        <div class="fc-label">Margin Call Trigger Price</div>
+        <div class="fc-formula">P > (S₀ + C) / (1 + m)<br>m = maintenance margin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div id="q1" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">1</div>
+      <div class="topic-title">Active vs. Passive Mutual Fund Performance</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Do you know the empirical facts about active fund performance? This is pure memorization — no math needed.
+      </div>
+
+      <h3>The 4 Facts to Memorize</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><strong class="highlight">Active funds underperform on average.</strong> About 2/3 of active managers fail to beat the S&P 500 over long periods, especially after fees.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><strong class="highlight">Performance is NOT persistent.</strong> Last year's winning fund does not reliably stay a winner. Past performance ≠ future alpha.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><strong class="highlight">Higher fees do NOT mean higher skill.</strong> If anything, higher fees correlate with worse net returns.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body"><strong class="highlight">Index funds charge LOWER fees</strong>, not higher. That's their whole advantage.</div>
+        </div>
+      </div>
+
+      <div class="trap">
+        <strong>⚠️ Common Traps:</strong>
+        <ul style="margin-top:8px;">
+          <li>"Fund performance is persistent" → FALSE</li>
+          <li>"Higher fees = more skill" → FALSE</li>
+          <li>"Index funds charge more" → FALSE, backwards</li>
+          <li>"All of the above are incorrect" → Check carefully — the underperformance statement IS correct</li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Practice Problem</div>
+        <div class="example-q">A friend's actively managed fund returned 9% while the S&P 500 returned 10%. They say the 1.2% fee is worth it because their manager is talented and will outperform in future years. Which empirical finding most directly contradicts them?</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">→</span><span>Their argument requires <strong>persistence</strong> — that past skill predicts future alpha.</span></div>
+          <div class="example-step"><span class="n">→</span><span>The empirical evidence shows performance is <strong>not persistent</strong>. Rankings reshuffle every year.</span></div>
+          <div class="answer">Answer: The empirical finding that past fund performance does not predict future alpha. The 1.2% fee is a near-certain drag; the alpha is not.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div id="q2" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">2</div>
+      <div class="topic-title">Dividend Discount Model + CAPM Cost of Capital</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Two-step math. Step 1: use CAPM to find the required return. Step 2: plug into the Gordon Growth Model to find stock price.
+      </div>
+
+      <h3>Plain English Explanation</h3>
+      <p>A stock is worth the present value of all its future dividends. If dividends grow at a constant rate forever, there's a simple formula. But first you need the "discount rate" — the return investors require — which comes from CAPM.</p>
+
+      <div class="formula-box">
+        <div class="formula-label">Step 1 — CAPM</div>
+        <div class="formula">r = rf + β × (rm − rf)
+<span style="color:var(--muted); font-size:0.82rem;">rf = risk-free rate | β = beta | (rm − rf) = market risk premium</span></div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Step 2 — Gordon Growth Model</div>
+        <div class="formula">P₀ = D₁ / (r − g)
+<span style="color:var(--muted); font-size:0.82rem;">D₁ = next year's dividend = D₀ × (1 + g)</span></div>
+      </div>
+
+      <div class="trap">
+        <strong>⚠️ Most Common Mistake:</strong> Using D₀ instead of D₁ in the formula. The dividend in the numerator is <em>next year's</em> dividend, not last year's. Always multiply D₀ by (1+g) first!
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Worked Example — Step by Step</div>
+        <div class="example-q">Company ZETA paid a dividend of $4 last year. Dividends grow at 3% forever. Risk-free rate = 4%, beta = 1.2, market risk premium = 6%. What is the current price?</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span><strong>Find r using CAPM:</strong> r = 4% + 1.2 × 6% = 4% + 7.2% = <strong class="highlight">11.2%</strong></span></div>
+          <div class="example-step"><span class="n">2</span><span><strong>Find D₁:</strong> D₁ = $4 × (1 + 0.03) = $4 × 1.03 = <strong class="highlight">$4.12</strong></span></div>
+          <div class="example-step"><span class="n">3</span><span><strong>Apply Gordon Growth:</strong> P₀ = $4.12 / (0.112 − 0.03) = $4.12 / 0.082 = <strong class="highlight">$50.24</strong></span></div>
+          <div class="answer">Price = $50.24</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Practice Problem — Try It Yourself</div>
+        <div class="example-q">Company OMEGA paid a $2 dividend last year, growing at 4% forever. Risk-free rate = 3%, beta = 0.8, market risk premium = 5%. What is the price?</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span>r = 3% + 0.8 × 5% = <strong class="highlight">7%</strong></span></div>
+          <div class="example-step"><span class="n">2</span><span>D₁ = $2 × 1.04 = <strong class="highlight">$2.08</strong></span></div>
+          <div class="example-step"><span class="n">3</span><span>P₀ = $2.08 / (0.07 − 0.04) = $2.08 / 0.03 = <strong class="highlight">$69.33</strong></span></div>
+          <div class="answer">Price = $69.33</div>
+        </div>
+      </div>
+
+      <div class="memory">
+        <div class="memory-label">💡 Intuition</div>
+        If r ≤ g, the formula breaks (gives infinity or negative). This makes sense — a company can't grow faster than its cost of capital forever; eventually it would be bigger than the entire economy.
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div id="q3" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">3</div>
+      <div class="topic-title">SMB / HML / Momentum Factor History</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Pure memorization of the historical track records of three famous investment factors. No math needed.
+      </div>
+
+      <table>
+        <tr>
+          <th>Factor</th>
+          <th>What It Does</th>
+          <th>Historical Track Record</th>
+        </tr>
+        <tr>
+          <td><strong class="highlight">SMB</strong><br><small>(Small Minus Big)</small></td>
+          <td>Long small-cap stocks, short large-cap stocks</td>
+          <td><span class="red">Weakest of the three.</span> Modest and inconsistent. Has had long flat or negative stretches.</td>
+        </tr>
+        <tr>
+          <td><strong class="highlight">HML</strong><br><small>(High Minus Low)</small></td>
+          <td>Long value stocks (high book/market), short growth stocks</td>
+          <td><span class="red">Strong 1970s–2000s, weak since GFC.</span> Growth (tech) has crushed value since 2008.</td>
+        </tr>
+        <tr>
+          <td><strong class="highlight">Momentum (UMD)</strong><br><small>(Up Minus Down)</small></td>
+          <td>Long recent winners, short recent losers</td>
+          <td><span class="green">Best long-run cumulative performance.</span> But <span class="red">major crashes in 2009</span> after the GFC bear-market reversal.</td>
+        </tr>
+      </table>
+
+      <div class="trap">
+        <strong>⚠️ Common Wrong Answers:</strong>
+        <ul style="margin-top:8px;">
+          <li>"All three performed well consistently" → FALSE (SMB is weak, HML weak post-GFC)</li>
+          <li>"HML performed well since the GFC" → FALSE (growth crushed value)</li>
+          <li>"SMB has best performance" → FALSE (SMB is the worst)</li>
+          <li>"HML is about profitability" → FALSE (HML is book-to-market; profitability is RMW in FF5)</li>
+        </ul>
+      </div>
+
+      <div class="memory">
+        <div class="memory-label">💡 Why Momentum Crashes</div>
+        Momentum shorts the worst recent losers. After a market bottom (March 2009), those losers (financials, distressed companies) snapped back violently. Being short them produced catastrophic losses. That's why momentum has the best long-run Sharpe but also the worst tail risk.
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div id="q4" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">4</div>
+      <div class="topic-title">Diagnosing Whether to Overweight a Stock Pitch</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Given a stock with an expected return, which additional piece of information would make you NOT want to buy it? Answer: beta. Because beta lets you calculate whether the expected return is actually above what CAPM says it should be.
+      </div>
+
+      <h3>The Logic</h3>
+      <p>A stock is worth overweighting only if its <strong class="highlight">actual return exceeds what CAPM predicts</strong> (i.e., positive alpha). To compute the CAPM prediction, you need beta. That's the only answer that matters.</p>
+
+      <table>
+        <tr><th>Information</th><th>Useful to Deter You?</th></tr>
+        <tr><td>Book-to-market ratio</td><td><span class="red">No — not a CAPM input</span></td></tr>
+        <tr><td>Long-term earnings growth rate</td><td><span class="red">No — not a CAPM input</span></td></tr>
+        <tr><td>Leverage ratio</td><td><span class="red">No — not a CAPM input</span></td></tr>
+        <tr><td><strong>Beta (β)</strong></td><td><span class="green">YES — the only input you need beyond rf and MRP</span></td></tr>
+      </table>
+
+      <div class="example">
+        <div class="example-header">✦ Worked Example</div>
+        <div class="example-q">Risk-free rate = 2%, market expected return = 9%. An analyst pitches a stock at 12% expected return. What beta would make you indifferent?</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span>MRP = 9% − 2% = 7%</span></div>
+          <div class="example-step"><span class="n">2</span><span>Indifference: 12% = 2% + β × 7% → β = 10%/7% = <strong class="highlight">1.43</strong></span></div>
+          <div class="example-step"><span class="n">3</span><span>If β > 1.43 → CAPM says stock should return MORE than 12% → negative alpha → <span class="red">don't buy</span></span></div>
+          <div class="example-step"><span class="n">4</span><span>If β < 1.43 → CAPM hurdle is below 12% → positive alpha → <span class="green">overweight</span></span></div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Practice Problem</div>
+        <div class="example-q">Risk-free rate = 1%, market return = 6%, pitched stock E[r] = 10%, β = 2.5. Should you overweight?</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span>MRP = 6% − 1% = 5%</span></div>
+          <div class="example-step"><span class="n">2</span><span>CAPM predicted = 1% + 2.5 × 5% = 1% + 12.5% = <strong>13.5%</strong></span></div>
+          <div class="example-step"><span class="n">3</span><span>Pitched return (10%) < CAPM predicted (13.5%) → alpha = −3.5%</span></div>
+          <div class="answer">Do NOT overweight — negative alpha of −3.5%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div id="q5" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">5</div>
+      <div class="topic-title">CAPM Alpha vs. FF3 Alpha (Two Investors, Different Models)</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Two investors evaluate the same stock — one uses CAPM, one uses Fama-French 3 factors. They can reach opposite conclusions. You need to compute both predicted returns and compare.
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">CAPM Predicted Return (excess)</div>
+        <div class="formula">= βmkt × E[Mkt−Rf]</div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">FF3 Predicted Return (excess)</div>
+        <div class="formula">= βmkt × E[Mkt] + βsize × E[SMB] + βvalue × E[HML]</div>
+      </div>
+
+      <div class="trap">
+        <strong>⚠️ Sign Trap (Very Common Error):</strong> A NEGATIVE beta times a POSITIVE premium = NEGATIVE contribution. For example: β_value = −1.0, E[HML] = 3% → contribution = (−1.0) × 3% = <span class="red">−3%</span>, NOT +3%.
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Worked Example</div>
+        <div class="example-q">Stock TSLA: βmkt=1.5, βsize=0.5, βvalue=−1.0. Expected excess returns: TSLA=6%, Mkt=4%, SMB=2%, HML=3%. What does each investor conclude?</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span><strong>CAPM:</strong> predicted = 1.5 × 4% = 6.0%. Alpha = 6% − 6% = <strong>0%</strong> → <em>Indifferent</em></span></div>
+          <div class="example-step"><span class="n">2</span><span><strong>FF3:</strong> predicted = (1.5)(4%) + (0.5)(2%) + (−1.0)(3%) = 6% + 1% − 3% = <strong>4%</strong>. Alpha = 6% − 4% = <strong class="green">+2%</strong> → <em>Overweight</em></span></div>
+          <div class="answer">Same stock, different models → opposite conclusions. FF3 investor sees alpha; CAPM investor is indifferent.</div>
+        </div>
+      </div>
+
+      <div class="memory">
+        <div class="memory-label">💡 Why They Differ</div>
+        CAPM can only see market exposure. If a stock has negative size/value betas (like a big growth stock), FF3 knows that part of its return comes from those factor tilts — and strips them out. This lowers the FF3 hurdle, making the same return look like more alpha.
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div id="q6" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">6</div>
+      <div class="topic-title">Adding a Low-Sharpe Asset to a Portfolio</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Should you add an asset that has a low Sharpe ratio? YES — if its correlation with your existing portfolio is low enough. Diversification benefits can outweigh low individual returns.
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Decision Rule (Pedersen's Sharpe Rule)</div>
+        <div class="formula">Add the asset if:   SR_new  >  SR_existing × ρ
+
+ρ = correlation between new asset and your existing portfolio</div>
+      </div>
+
+      <p>The <strong class="highlight">lower the correlation</strong>, the lower the Sharpe ratio the new asset needs to "earn its place."</p>
+
+      <div class="example">
+        <div class="example-header">✦ Worked Example</div>
+        <div class="example-q">You hold the market (Sharpe 0.5, σ=13%). A bond fund has expected return 0.75%, σ=2%, covariance with market = 0.0002. Risk-free rate = 0.5%. Should you add it?</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span>Bond Sharpe = (0.75% − 0.5%) / 2% = 0.25% / 2% = <strong>0.125</strong></span></div>
+          <div class="example-step"><span class="n">2</span><span>Correlation ρ = Cov / (σ_mkt × σ_bond) = 0.0002 / (0.13 × 0.02) = <strong>0.0769</strong></span></div>
+          <div class="example-step"><span class="n">3</span><span>Threshold = SR_mkt × ρ = 0.5 × 0.0769 = <strong>0.0385</strong></span></div>
+          <div class="example-step"><span class="n">4</span><span>Bond SR (0.125) > Threshold (0.0385)</span></div>
+          <div class="answer">YES — add the bond fund. Low correlation makes it valuable despite low standalone Sharpe.</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Quick Practice Problem</div>
+        <div class="example-q">You hold S&P500 (Sharpe 0.6). A commodity ETF has Sharpe 0.2 and correlation 0.1 with S&P. Add it?</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span>Threshold = 0.6 × 0.1 = <strong>0.06</strong></span></div>
+          <div class="example-step"><span class="n">2</span><span>Commodity SR (0.2) > Threshold (0.06)</span></div>
+          <div class="answer">YES — add it. Even a much lower Sharpe is fine when correlation is low.</div>
+        </div>
+      </div>
+
+      <div class="trap">
+        <strong>⚠️ Common Wrong Answers:</strong>
+        <ul style="margin-top:8px;">
+          <li>"Don't invest because expected return is too low" → WRONG — return alone isn't the test</li>
+          <li>"Don't invest because Sharpe is very low" → WRONG — the threshold is SR_existing × ρ, not an absolute level</li>
+          <li>"Invest because standard deviation is low" → WRONG — risk alone isn't the test either</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div id="q7" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">7</div>
+      <div class="topic-title">CAPM Assumptions — Which Is Incorrect?</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> The exam gives you a list of statements about CAPM and asks which one is NOT part of the model. The answer is always the one about risk tolerance.
+      </div>
+
+      <table>
+        <tr><th>Statement</th><th>Part of CAPM?</th></tr>
+        <tr><td>Investors have homogeneous beliefs about expected returns, variances, correlations</td><td><span class="green">✓ YES</span></td></tr>
+        <tr><td>Market portfolio is optimal (has highest Sharpe ratio)</td><td><span class="green">✓ YES</span></td></tr>
+        <tr><td>Only systematic (market) risk is priced</td><td><span class="green">✓ YES</span></td></tr>
+        <tr><td>All investors hold the same risky portfolio</td><td><span class="green">✓ YES</span></td></tr>
+        <tr><td><strong>Investors have the same risk tolerance</strong></td><td><span class="red">✗ NO — this is NOT a CAPM assumption</span></td></tr>
+      </table>
+
+      <div class="memory">
+        <div class="memory-label">💡 The Two-Fund Separation Theorem</div>
+        Under CAPM, every investor holds the <strong>same risky portfolio</strong> (the market). What differs is how much they put into it vs. the risk-free asset. A risk-averse investor: 30% market / 70% cash. Aggressive investor: 150% market / −50% cash. <strong>Same recipe, different portion sizes.</strong>
+      </div>
+
+      <div class="trap">
+        <strong>⚠️ The Trap:</strong> Many students confuse "everyone holds the same risky portfolio" with "everyone has the same risk exposure." CAPM says the composition of the risky piece is identical for everyone — but the amount allocated varies by risk tolerance.
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div id="q8" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">8</div>
+      <div class="topic-title">CAPM Alpha Calculation (Two Funds)</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Given two funds with their returns and betas, compute alpha for each. The fund with more alpha is generating more skill regardless of raw return.
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">CAPM Alpha Formula</div>
+        <div class="formula">Alpha = Actual Return − [rf + β × (rm − rf)]
+Alpha = Actual Return − [rf + β × MRP]
+
+MRP = Market Return − Risk-Free Rate</div>
+      </div>
+
+      <div class="trap">
+        <strong>⚠️ Most Common Mistake:</strong> Using the raw market return (rm) instead of the market risk premium (rm − rf) when multiplying by beta. Always subtract rf from rm first!
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Worked Example — Two Funds</div>
+        <div class="example-q">FundX returned 11% with β=1.2. FundY returned 6% with β=0.4. Risk-free = 1%, market = 8%. Compute each fund's alpha.</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span>MRP = 8% − 1% = <strong>7%</strong></span></div>
+          <div class="example-step"><span class="n">2</span><span>FundX predicted = 1% + 1.2 × 7% = 1% + 8.4% = <strong>9.4%</strong></span></div>
+          <div class="example-step"><span class="n">3</span><span>FundX alpha = 11% − 9.4% = <strong class="green">+1.6%</strong></span></div>
+          <div class="example-step"><span class="n">4</span><span>FundY predicted = 1% + 0.4 × 7% = 1% + 2.8% = <strong>3.8%</strong></span></div>
+          <div class="example-step"><span class="n">5</span><span>FundY alpha = 6% − 3.8% = <strong class="green">+2.2%</strong></span></div>
+          <div class="answer">FundY has MORE alpha (2.2% vs 1.6%) despite a much lower raw return (6% vs 11%). The lower-beta fund is generating more risk-adjusted skill.</div>
+        </div>
+      </div>
+
+      <div class="memory">
+        <div class="memory-label">💡 The Beta Anomaly</div>
+        Notice the pattern: HIGH beta funds tend to have LOWER alpha. LOW beta funds tend to have HIGHER alpha. This is the famous "beta anomaly" — and it's exactly what Question 9 (BAB) exploits.
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div id="q9" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">9</div>
+      <div class="topic-title">Constructing a Zero-Beta Long/Short Portfolio (BAB)</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Given a high-beta fund (negative alpha) and low-beta fund (positive alpha), build a portfolio that has zero market exposure but captures the alpha. This is "Betting Against Beta" (BAB).
+      </div>
+
+      <h3>The Big Picture</h3>
+      <p><span class="green">Long the low-beta fund</span> (positive alpha) + <span class="red">Short the high-beta fund</span> (negative alpha) + adjust dollar amounts so net beta = 0.</p>
+
+      <div class="formula-box">
+        <div class="formula-label">The 4-Step Recipe</div>
+        <div class="formula">Step 1: Long = positive alpha fund (usually low beta)
+        Short = negative alpha fund (usually high beta)
+
+Step 2: Zero beta equation:
+  |w_Long × β_Low| = |w_Short × β_High|
+
+Step 3: Self-financing:
+  w_Long + w_Short + w_rf = $100
+  (borrow if long$ − short$ > $100)
+
+Step 4: Return = Σ (weight × return of each position)</div>
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Fully Worked Example</div>
+        <div class="example-q">FundHigh: β=2.0, α=−1.0%, return=12%. FundLow: β=0.5, α=+2.0%, return=6%. Risk-free=1%. Build a zero-beta strategy starting with $100.</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span><strong>Identify legs:</strong> Long FundLow (positive α = +2%), Short FundHigh (negative α = −1%)</span></div>
+          <div class="example-step"><span class="n">2</span><span><strong>Zero-beta equation:</strong> w_Low × 0.5 = w_High × 2.0 in absolute value. Pick: w_Low = +$400, w_High = −$100 (then: 400×0.5 = 200 = 100×2.0 ✓)</span></div>
+          <div class="example-step"><span class="n">3</span><span><strong>Self-financing:</strong> $400 long − $100 short − $100 starting = $200 gap → borrow $200 at rf (w_rf = −$200)</span></div>
+          <div class="example-step"><span class="n">4</span><span><strong>Verify beta:</strong> 4.0(0.5) + (−1.0)(2.0) + (−2.0)(0) = 2 − 2 + 0 = <strong class="green">0 ✓</strong></span></div>
+          <div class="example-step"><span class="n">5</span><span><strong>Return:</strong> 4.0×6% + (−1.0)×12% + (−2.0)×1% = 24% − 12% − 2% = <strong class="highlight">+10%</strong></span></div>
+          <div class="answer">Zero-beta portfolio earns 10% = rf (1%) + total alpha (9%)<br>Alpha check: Long 4x × (+2%) = +8%, Short −1x × (−1%) = +1% → Total alpha = 9% ✓</div>
+        </div>
+      </div>
+
+      <div class="trap">
+        <strong>⚠️ Sign Trap:</strong> When you SHORT a fund with NEGATIVE alpha, you get POSITIVE alpha contribution. (Short × Negative = Positive). Don't flip this!<br><br>
+        <strong>⚠️ On the Exam:</strong> Most wrong answer choices will either short the wrong leg, or fail the zero-beta condition. Eliminate those first.
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div id="q10" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">10</div>
+      <div class="topic-title">Interpreting a Four-Factor Regression Output</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Given a Carhart 4-factor regression output, describe what kind of fund it is. Each coefficient tells you something specific.
+      </div>
+
+      <table>
+        <tr><th>Coefficient</th><th>What It Tells You</th></tr>
+        <tr><td><strong>Intercept (α)</strong></td><td>Alpha — check the <strong class="red">p-value</strong> before claiming it's significant. Also check units (annualized % vs monthly).</td></tr>
+        <tr><td><strong>β_Mkt</strong></td><td>&gt;1 = aggressive | &lt;1 = defensive</td></tr>
+        <tr><td><strong>β_SMB</strong></td><td><span class="green">Positive = SMALL caps</span> | <span class="red">Negative = LARGE caps</span></td></tr>
+        <tr><td><strong>β_HML</strong></td><td><span class="green">Positive = VALUE stocks</span> | <span class="red">Negative = GROWTH stocks</span></td></tr>
+        <tr><td><strong>β_UMD</strong></td><td><span class="green">Positive = WINNERS (momentum)</span> | <span class="red">Negative = LOSERS (contrarian)</span></td></tr>
+        <tr><td><strong>R²</strong></td><td>High (0.9+) = mostly factor exposure | Low = mostly idiosyncratic</td></tr>
+      </table>
+
+      <div class="example">
+        <div class="example-header">✦ Worked Example</div>
+        <div class="example-q">FundZ: intercept=+1.5% (p=0.02), βMkt=1.1, βSMB=−0.4, βHML=+0.5, βUMD=−0.2, R²=0.85. Describe FundZ.</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">→</span><span><strong>Alpha:</strong> +1.5%, p=0.02 → statistically significant positive alpha ✓</span></div>
+          <div class="example-step"><span class="n">→</span><span><strong>Market:</strong> 1.1 → slightly aggressive</span></div>
+          <div class="example-step"><span class="n">→</span><span><strong>SMB = −0.4:</strong> tilts toward <strong>large caps</strong></span></div>
+          <div class="example-step"><span class="n">→</span><span><strong>HML = +0.5:</strong> tilts toward <strong>value</strong></span></div>
+          <div class="example-step"><span class="n">→</span><span><strong>UMD = −0.2:</strong> mild tilt toward <strong>losers</strong> (contrarian)</span></div>
+          <div class="example-step"><span class="n">→</span><span><strong>R² = 0.85:</strong> factors explain 85%; some idiosyncratic component</span></div>
+          <div class="answer">Profile: A contrarian, large-cap VALUE fund with significant manager skill. Think Wellington, Dodge & Cox.</div>
+        </div>
+      </div>
+
+      <div class="trap">
+        <strong>⚠️ Most Common Errors:</strong>
+        <ul style="margin-top:8px;">
+          <li>Claiming alpha when the p-value is high (e.g. p=0.85) → no alpha</li>
+          <li>Negative HML = GROWTH (not value). This is the #1 sign error.</li>
+          <li>Positive UMD = fund holds WINNERS, not losers</li>
+          <li>High R² = factor strategy (not idiosyncratic)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div id="q11" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">11</div>
+      <div class="topic-title">The Wash Sale Rule</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Memorization of IRS wash sale rule mechanics. No math.
+      </div>
+
+      <h3>The Rule</h3>
+      <p>If you sell a security at a loss and buy a <strong class="highlight">substantially identical</strong> security within <strong class="highlight">30 days before or after</strong> the sale, the IRS disallows the loss deduction.</p>
+
+      <h3>What Actually Happens to the Loss</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">Loss is <strong class="red">disallowed</strong> in the current year — you can't deduct it now</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">The disallowed loss is <strong class="highlight">added to the cost basis</strong> of the replacement shares</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">When you eventually sell those replacement shares, you pay less tax — the deduction is <strong class="green">deferred, not lost</strong></div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Worked Example</div>
+        <div class="example-q">Buy S&P-ETF-A at $400 (basis $4,000), sell at $300 (−$1,000 loss), next day buy S&P-ETF-B (tracks same index).</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span>$1,000 loss is <strong class="red">disallowed</strong> for taxes this year</span></div>
+          <div class="example-step"><span class="n">2</span><span>S&P-ETF-B basis becomes $3,000 + $1,000 = <strong>$4,000</strong></span></div>
+          <div class="example-step"><span class="n">3</span><span>When you sell S&P-ETF-B later, you compute gain/loss against the $4,000 basis</span></div>
+          <div class="answer">Deduction deferred, not permanently lost. Same total tax — just delayed.</div>
+        </div>
+      </div>
+
+      <div class="trap">
+        <strong>⚠️ False Statements to Reject:</strong>
+        <ul style="margin-top:8px;">
+          <li>"The loss can be deducted; new shares are a fresh position" → FALSE</li>
+          <li>"The loss is carried forward as a capital loss" → FALSE (it's added to basis, not banked separately)</li>
+          <li>"There is a 10% IRS penalty" → FALSE (no penalty)</li>
+          <li>"This is tax fraud" → FALSE (entirely legal, just unhelpful)</li>
+        </ul>
+      </div>
+
+      <div class="memory">
+        <div class="memory-label">💡 How to Legally Avoid It</div>
+        Wait 31+ days before repurchasing, OR buy a fund tracking a <em>different</em> index (e.g., sell S&P 500 ETF, buy Russell 1000 ETF — different enough to not be "substantially identical").
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div id="q12" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">12</div>
+      <div class="topic-title">Quantitative Easing (QE)</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> What exactly is QE and what is it NOT? Pure memorization.
+      </div>
+
+      <h3>What QE IS</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">The Fed <strong class="highlight">buys assets</strong> — specifically U.S. Treasury bonds and agency MBS (Fannie/Freddie mortgage-backed securities)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">Pays by <strong class="highlight">creating bank reserves</strong> — expanding the Fed's balance sheet</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">Goal: drive up bond prices → drive down long-term yields → push investors into riskier assets → stimulate economy</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">Used when the Fed Funds Rate is already near <strong class="highlight">zero (zero lower bound)</strong> — conventional rate cuts no longer work</div>
+        </div>
+      </div>
+
+      <table>
+        <tr><th>Tool</th><th>What It Does</th><th>QE?</th></tr>
+        <tr><td>Buy Treasuries + agency MBS</td><td>Expands balance sheet, lowers long rates</td><td><span class="green">✓ YES — this IS QE</span></td></tr>
+        <tr><td>Repos</td><td>Fed lends cash SHORT-TERM, manages Fed Funds Rate</td><td><span class="red">✗ NOT QE</span></td></tr>
+        <tr><td>Reverse repos</td><td>Fed takes in cash — DRAINS reserves (opposite of easing!)</td><td><span class="red">✗ NOT QE</span></td></tr>
+        <tr><td>Buying stocks</td><td>Fed has never done this (Bank of Japan does)</td><td><span class="red">✗ NOT QE for the Fed</span></td></tr>
+      </table>
+
+      <div class="trap">
+        <strong>⚠️ Common Wrong Answers:</strong>
+        <ul style="margin-top:8px;">
+          <li>"QE uses repos to lower rates" → FALSE (repos are short-term, manage Fed Funds Rate)</li>
+          <li>"QE uses reverse repos to lower rates" → FALSE in two ways: reverse repos DRAIN reserves (tightening!) AND they're short-term</li>
+          <li>"QE includes buying stocks" → FALSE for the Fed</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div id="q13" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">13</div>
+      <div class="topic-title">Bond Duration and the See-Saw</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Given several bonds, rank them by interest rate sensitivity (duration). No formula needed — just two rules.
+      </div>
+
+      <h3>The Two Rules</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><strong class="highlight">Longer maturity → Higher duration</strong> (more sensitive to rate changes)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><strong class="highlight">Lower coupon → Higher duration</strong> (more of the value is in the distant principal payment)</div>
+        </div>
+      </div>
+
+      <div class="memory">
+        <div class="memory-label">💡 The See-Saw Visualization</div>
+        Imagine placing the bond's cash flows on a see-saw. Duration is the balance point. A zero-coupon bond has one big cash flow at the end → balance point is all the way at the right (= maturity). A high-coupon bond has lots of near-term cash flows → balance point is closer to the start.
+      </div>
+
+      <h3>Two-Question Shortcut</h3>
+      <ol>
+        <li>Which has the <strong>longer maturity</strong>?</li>
+        <li>Which has the <strong>lower coupon</strong>?</li>
+      </ol>
+      <p>If one bond wins <strong>both</strong> questions → it has the highest duration. Done. If they conflict, you need to compute approximate durations.</p>
+
+      <div class="example">
+        <div class="example-header">✦ Worked Example</div>
+        <div class="example-q">Rank these four bonds by duration (all yield 4%):</div>
+        <div class="example-body">
+          <table>
+            <tr><th>Bond</th><th>Maturity</th><th>Coupon</th><th>Duration Rank</th></tr>
+            <tr><td>Alpha</td><td>20 yr</td><td>5%</td><td>#2</td></tr>
+            <tr><td>Beta</td><td>15 yr</td><td>5%</td><td>#4 (Lowest)</td></tr>
+            <tr><td><strong class="highlight">Gamma</strong></td><td><strong>20 yr</strong></td><td><strong>2%</strong></td><td><strong class="green">#1 (HIGHEST)</strong></td></tr>
+            <tr><td>Delta</td><td>15 yr</td><td>2%</td><td>#3</td></tr>
+          </table>
+          <div class="answer">Gamma wins: longest maturity AND lowest coupon → highest duration.</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Practice Problem</div>
+        <div class="example-q">Three 30-year bonds all yielding 4%, with coupons of 8%, 4%, and 0% (zero-coupon). Rank by duration.</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">→</span><span>All same maturity → coupon is the only difference</span></div>
+          <div class="example-step"><span class="n">→</span><span>Lower coupon → higher duration</span></div>
+          <div class="answer">Zero-coupon (30 yr) > 4% coupon > 8% coupon<br>Zero-coupon bond's duration = exactly 30 years (its maturity)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div id="q14" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">14</div>
+      <div class="topic-title">Limits to Arbitrage</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Why can't smart investors immediately eliminate mispricings? Know which factors ARE limits to arbitrage and which are NOT.
+      </div>
+
+      <table>
+        <tr><th>Factor</th><th>Is it a Limit to Arbitrage?</th></tr>
+        <tr><td><strong>High idiosyncratic risk</strong></td><td><span class="green">✓ YES</span> — can't perfectly hedge; big volatility limits position size</td></tr>
+        <tr><td><strong>Noise trading and herding</strong></td><td><span class="green">✓ YES</span> — irrational traders can push prices further away before they converge</td></tr>
+        <tr><td><strong>Delegated arbitrage</strong></td><td><span class="green">✓ YES</span> — hedge funds managing others' money face redemptions exactly when the trade is losing (forcing them to close at a loss)</td></tr>
+        <tr><td><strong>Low borrow fees</strong></td><td><span class="red">✗ NO</span> — low fees HELP arbitrage; HIGH fees would be the friction</td></tr>
+        <tr><td><strong>High systematic risk</strong></td><td><span class="red">✗ NO</span> — systematic risk affects required returns but doesn't prevent closing mispricings</td></tr>
+      </table>
+
+      <div class="memory">
+        <div class="memory-label">💡 Why This Matters</div>
+        Limits to arbitrage explain why anomalies (BAB, momentum, post-earnings drift) PERSIST even when sophisticated investors know about them. If arbitrage were free and unconstrained, these anomalies would have been eliminated already.
+      </div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div id="q15" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">15</div>
+      <div class="topic-title">Short-Selling Margin Call Calculation</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> At what stock price does a margin call get triggered on a short position? Always use the balance sheet method — don't try to shortcut.
+      </div>
+
+      <h3>How Shorting Works</h3>
+      <p>When you short a stock, your broker holds the proceeds from the short PLUS your collateral. As the stock price rises, your liability (the stock you owe) grows but your assets stay fixed → your equity shrinks → eventually triggers a margin call.</p>
+
+      <div class="formula-box">
+        <div class="formula-label">Balance Sheet at Short Initiation</div>
+        <div class="formula">ASSETS                  LIABILITIES + EQUITY
+Cash from short = S₀    Stock owed = S₀
+Collateral = C          Equity = C
+─────────────           ─────────────
+Total = S₀ + C          Total = S₀ + C
+
+As price rises to P:
+  Assets stay = S₀ + C
+  Liability rises to P
+  Equity = (S₀ + C) − P</div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-label">Margin Call Trigger</div>
+        <div class="formula">Margin = Equity / Stock Value = (S₀ + C − P) / P ≥ m
+
+Trigger price: P > (S₀ + C) / (1 + m)</div>
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Worked Example</div>
+        <div class="example-q">Short a stock at $80, post $40 collateral. Maintenance margin = 30%. At what price does a margin call trigger?</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span>Total assets = $80 + $40 = <strong>$120</strong></span></div>
+          <div class="example-step"><span class="n">2</span><span>Trigger: P > $120 / (1 + 0.30) = $120 / 1.30 = <strong class="highlight">$92.31</strong></span></div>
+          <div class="answer">Margin call triggers at any price above $92.31</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-header">✦ Practice Problem</div>
+        <div class="example-q">Short at $200, post $50 collateral. Maintenance margin = 20%. Trigger price?</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span>Assets = $200 + $50 = $250</span></div>
+          <div class="example-step"><span class="n">2</span><span>P > $250 / 1.20 = <strong class="highlight">$208.33</strong></span></div>
+          <div class="answer">Margin call triggers above $208.33</div>
+        </div>
+      </div>
+
+      <div class="trap">
+        <strong>⚠️ Common Mistake:</strong> Students try to write equity as "collateral minus losses" without including the cash from the short sale. ALWAYS: Assets = short proceeds + collateral. Liability = current stock price. Equity = Assets − Liability.
+      </div>
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div id="q16" class="topic">
+    <div class="topic-header">
+      <div class="topic-num">16</div>
+      <div class="topic-title">Why ETFs Grew Faster Than Mutual Funds</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this question tests:</strong> Know the structural advantages of ETFs over mutual funds. The exam usually asks which explanation is INCORRECT.
+      </div>
+
+      <table>
+        <tr><th>Feature</th><th>Mutual Fund</th><th>ETF</th></tr>
+        <tr><td>Trading</td><td>Once daily at NAV</td><td><span class="green">Continuous intraday trading</span></td></tr>
+        <tr><td>Tax efficiency</td><td>Capital gains distributed to all holders when others redeem</td><td><span class="green">In-kind creation/redemption avoids triggering gains</span></td></tr>
+        <tr><td>Cash drag</td><td>Holds 1–5% cash for redemptions → drags returns</td><td><span class="green">No cash drag — APs handle redemptions</span></td></tr>
+        <tr><td>Expense ratio</td><td>~0.5% (mostly active)</td><td><span class="green">~0.15% (mostly passive)</span></td></tr>
+        <tr><td>Active vs. passive</td><td>Most by AUM are active</td><td>Most are passive index trackers</td></tr>
+      </table>
+
+      <div class="trap">
+        <strong>⚠️ The INCORRECT Statement on the Exam:</strong> "ETFs are required to actively manage; mutual funds are passive." → This is BACKWARDS. Most ETFs are passive; most mutual funds (by AUM) are active.
+      </div>
+
+      <div class="memory">
+        <div class="memory-label">💡 The In-Kind Redemption Mechanism</div>
+        When a big investor redeems an ETF, they don't sell shares — they hand them to an Authorized Participant (AP) who delivers the underlying basket of stocks. No stocks are sold inside the fund, so no capital gains are realized. This is why ETFs almost never distribute capital gains.
+      </div>
+    </div>
+  </div>
+
+  <!-- OPEN ANSWER -->
+  <div id="oa" class="topic">
+    <div class="topic-header">
+      <div class="topic-num" style="background:var(--accent2); width:36px; font-size:0.65rem;">OA</div>
+      <div class="topic-title">Open Answer: Regression Analysis of SuperAlpha Fund</div>
+    </div>
+    <div class="topic-body">
+      <div class="concept">
+        <strong>What this tests:</strong> Run two Excel regressions on 15 years of fund return data, report the numbers, and interpret whether the fund is adding value.
+      </div>
+
+      <h3>The Data (Enter This in Excel Before the Exam)</h3>
+      <table>
+        <tr><th>Year</th><th>SA−RF</th><th>Mkt−RF</th><th>BAB</th></tr>
+        <tr><td>2005</td><td>0.1038</td><td>0.1223</td><td>0.0527</td></tr>
+        <tr><td>2006</td><td>−0.0559</td><td>−0.1393</td><td>0.0304</td></tr>
+        <tr><td>2007</td><td>−0.0314</td><td>−0.1314</td><td>0.0567</td></tr>
+        <tr><td>2008</td><td>0.3946</td><td>0.3353</td><td>0.1780</td></tr>
+        <tr><td>2009</td><td>0.0975</td><td>0.1449</td><td>0.0230</td></tr>
+        <tr><td>2010</td><td>0.0495</td><td>0.2297</td><td>−0.0756</td></tr>
+        <tr><td>2011</td><td>0.0925</td><td>0.0336</td><td>0.0744</td></tr>
+        <tr><td>2012</td><td>−0.0908</td><td>−0.1427</td><td>0.0293</td></tr>
+        <tr><td>2013</td><td>0.1578</td><td>0.1013</td><td>0.1058</td></tr>
+        <tr><td>2014</td><td>−0.1410</td><td>−0.0674</td><td>−0.0949</td></tr>
+        <tr><td>2015</td><td>−0.0002</td><td>−0.0104</td><td>0.0362</td></tr>
+        <tr><td>2016</td><td>0.1442</td><td>0.1572</td><td>0.0848</td></tr>
+        <tr><td>2017</td><td>0.0558</td><td>0.2319</td><td>−0.0709</td></tr>
+        <tr><td>2018</td><td>0.1188</td><td>−0.0950</td><td>0.1792</td></tr>
+        <tr><td>2019</td><td>0.1845</td><td>0.1299</td><td>0.1409</td></tr>
+      </table>
+
+      <h3>Step-by-Step: How to Run the Regressions</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><strong>Enable Analysis ToolPak:</strong> File → Options → Add-ins → Manage: Excel Add-ins → Check "Analysis ToolPak" → OK</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><strong>Regression 1 (CAPM only):</strong> Data → Data Analysis → Regression. Y range = SA−RF column. X range = Mkt−RF column only. Check "Labels." Click OK.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><strong>Regression 2 (Two-factor):</strong> Same process, but X range = BOTH Mkt−RF AND BAB columns (they must be side by side). Check "Labels." Click OK.</div>
+        </div>
+      </div>
+
+      <h3>Expected Outputs</h3>
+      <table>
+        <tr><th></th><th>Regression 1 (CAPM)</th><th>Regression 2 (+ BAB)</th></tr>
+        <tr><td><strong>Alpha (intercept)</strong></td><td class="highlight">0.034 (3.4%/yr)</td><td class="red">−0.016 (−1.6%/yr)</td></tr>
+        <tr><td><strong>β_Mkt</strong></td><td>0.639</td><td>0.612</td></tr>
+        <tr><td><strong>β_BAB</strong></td><td>—</td><td class="highlight">1.019 (~1.0)</td></tr>
+        <tr><td><strong>R²</strong></td><td>0.556</td><td class="green">0.988</td></tr>
+      </table>
+
+      <h3>The Interpretation (Write This Out — Exam Will Ask You)</h3>
+      <div class="example">
+        <div class="example-header">✦ What the Numbers Mean</div>
+        <div class="example-body">
+          <div class="example-step"><span class="n">1</span><span><strong>After Regression 1:</strong> SA appears to have 3.4% alpha with R²=0.56. You might conclude the manager has skill worth the 2% fee. BUT — R² of only 0.56 means almost half of SA's returns are unexplained by the market alone. Something else is going on.</span></div>
+          <div class="example-step"><span class="n">2</span><span><strong>After Regression 2:</strong> Adding BAB causes R² to jump to 0.99 (BAB explains almost everything), BAB beta ≈ 1.0, and alpha collapses to −1.6%. The CAPM "alpha" was illusory.</span></div>
+          <div class="example-step"><span class="n">3</span><span><strong>What SA is actually doing:</strong> Running a Betting Against Beta strategy (long low-beta stocks, short high-beta stocks) and packaging it as "stock-picking skill."</span></div>
+          <div class="answer">SA is NOT adding value. True alpha = −1.6% ≈ minus its 2% fee. Investors get: BAB factor returns minus the fee. They'd be better off buying low-cost BAB exposure directly.</div>
+        </div>
+      </div>
+
+      <div class="trap">
+        <strong>⚠️ Precision:</strong> The exam wants decimals to ±0.001. Write 0.034, NOT 3.4%. Write −0.016, NOT −1.6%. Do not round to 2 decimal places.
+      </div>
+
+      <div class="memory">
+        <div class="memory-label">💡 The General Lesson</div>
+        When a fund claims "alpha," always ask: alpha relative to WHAT benchmark? CAPM alpha can mask factor exposures. If the fund is just packaging a known factor (BAB, momentum, value), their "alpha" is really factor beta wearing a costume. True alpha — statistically positive AFTER controlling for all relevant factors — is rare and actually worth paying for.
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CHEAT SHEET -->
+  <div class="quick-ref" style="margin-top:48px;">
+    <h2>🎯 Final Exam Cheat Sheet — Top 5 Traps</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body"><strong class="red">Gordon Growth: D₀ vs D₁.</strong> Always grow the dividend by (1+g) before dividing. D₁ = D₀ × (1+g).</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body"><strong class="red">Alpha sign when shorting.</strong> Short × negative alpha = POSITIVE contribution. Don't flip this.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body"><strong class="red">Margin call: build the balance sheet.</strong> Assets = short proceeds + collateral. Never shortcut to a formula without the balance sheet.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body"><strong class="red">Regression output: check p-value AND units.</strong> No alpha claim without a significant p-value. Check if the intercept is annualized % or decimal.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body"><strong class="red">Open answer: decimals not percents.</strong> Write 0.034, not 3.4%. Write −0.016, not −1.6%.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
